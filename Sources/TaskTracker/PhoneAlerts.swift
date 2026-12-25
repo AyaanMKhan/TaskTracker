@@ -133,7 +133,7 @@ final class PhoneAlerts {
             for item in model.board.phoneItems(now: now) {
                 tasks[item.ref] = Wanted(title: item.title, note: "\(marker) Tick it when it’s done.\n\(item.ref.text)", date: item.alertDate)
             }
-            for alert in model.board.plannedAlerts(now: now) where alert.kind == .checkIn {
+            for alert in model.board.plannedAlerts(now: now, days: 1) where alert.kind == .checkIn {
                 checkIns[slot(alert.phoneTitle, alert.fireDate)] =
                     Wanted(title: alert.phoneTitle, note: "\(marker) Open this list to tick off each task.", date: alert.fireDate)
             }

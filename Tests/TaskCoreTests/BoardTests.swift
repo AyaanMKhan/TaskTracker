@@ -204,16 +204,23 @@ func streak(_ pattern: String, todayIncluded: Bool = false) -> Streak {
         #expect(PhoneRef(in: "milk") == nil)
     }
 
-    @Test func listHasTodaysTasksAndLaterTimedOnes() {
-        var b = board(on: mon, TaskDraft(title: "Laundry", day: mon), TaskDraft(title: "Later", day: mon + 1),
+    @Test func listHasOnlyTodaysOpenTasks() {
+        var b = board(on: mon, TaskDraft(title: "Laundry", day: mon), TaskDraft(title: "Later", day: mon + 1, minutes: 600),
                       TaskDraft(title: "Meds", day: mon, minutes: 480, weekdays: every))
-        let items = b.phoneItems(now: at(mon, 9), days: 3, timeZone: utc)
-        #expect(items.map(\.title) == ["Meds", "Laundry", "Meds", "Meds"])
-        // Its time has passed today, so it stays tickable but silent.
-        #expect(items.map(\.alertDate) == [nil, nil, at(mon + 1, 8), at(mon + 2, 8)])
-        // Laying out tomorrow must not change refs, or the phone would alert again.
+        let items = b.phoneItems(now: at(mon, 7), timeZone: utc)
+        #expect(items.map(\.title) == ["Meds", "Laundry"])
+        #expect(items.map(\.alertDate) == [at(mon, 8), nil])
+        // Once its time has passed it stays tickable but silent.
+        #expect(b.phoneItems(now: at(mon, 9), timeZone: utc).map(\.alertDate) == [nil, nil])
+        b.setDone(b.entries(on: mon)[0].id, true, today: mon, now: at(mon, 9))
+        #expect(b.phoneItems(now: at(mon, 9), timeZone: utc).map(\.title) == ["Laundry"])
+    }
+
+    @Test func refIsTheSameBeforeAndAfterADayIsLaidOut() {
+        var b = board(on: mon, TaskDraft(title: "Meds", day: mon, weekdays: every))
+        let early = b.phoneItems(now: at(mon + 1, 0), timeZone: utc).map(\.ref)
         b.advance(to: mon + 1)
-        #expect(b.phoneItems(now: at(mon + 1, 7), days: 1, timeZone: utc).first { $0.title == "Meds" }!.ref == items[2].ref)
+        #expect(early.count == 1 && b.phoneItems(now: at(mon + 1, 0), timeZone: utc).map(\.ref) == early)
     }
 
     @Test func lateSyncStillCountsForTheDayItWasTicked() {

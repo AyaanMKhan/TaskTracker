@@ -23,7 +23,7 @@ Enter the day's tasks, finish them, and see consistency build over a year. Repla
 - Yesterday can be corrected. Older days are locked, except for late-arriving ticks from the iPhone.
 - Graph shade is tasks completed: 0, 1-2, 3-4, 5-6, 7+. Perfect days carry a mark.
 - Check-ins at 10:00, 14:00, 18:00 and 21:00 by default, only while tasks remain. Timed tasks alert once at their time.
-- iPhone alerts go through a "Task Tracker" list in Apple Reminders, which also holds each open task for today. Ticking a task there completes it on the Mac, counted at the time it was ticked, however late the Mac syncs. Ticking a check-in does nothing.
+- iPhone alerts go through a "Task Tracker" list in Apple Reminders, which holds today only: each open task and the remaining check-ins. Ticking a task there completes it on the Mac, counted at the time it was ticked, however late the Mac syncs. Ticking a check-in does nothing.
 
 ## Product Principles
 - Progress stays visible.

@@ -33,17 +33,14 @@ public struct PhoneItem: Equatable, Sendable {
 }
 
 extension Board {
-    /// Everything still open today, plus timed tasks over the coming days so their alerts arrive with the Mac off.
-    public func phoneItems(now: Date, days: Int = 7, timeZone: TimeZone = .current) -> [PhoneItem] {
+    /// Everything still open today. Later days are left out to keep the phone's list short.
+    public func phoneItems(now: Date, timeZone: TimeZone = .current) -> [PhoneItem] {
         let today = Day(now, timeZone: timeZone)
-        return (0..<days).flatMap { offset -> [PhoneItem] in
-            let day = today + offset
-            return preview(on: day).filter { !$0.isDone && (offset == 0 || $0.minutes != nil) }.map { entry in
-                let date = entry.minutes.map { day.date(minutes: $0, timeZone: timeZone) }
-                // A repeating task's own id exists before its day is laid out, so its ref never changes.
-                return PhoneItem(ref: PhoneRef(id: entry.ruleID ?? entry.id, day: day), title: entry.title,
-                                 alertDate: date.flatMap { $0 > now ? $0 : nil })
-            }
+        return preview(on: today).filter { !$0.isDone }.map { entry in
+            let date = entry.minutes.map { today.date(minutes: $0, timeZone: timeZone) }
+            // A repeating task's own id exists before its day is laid out, so its ref never changes.
+            return PhoneItem(ref: PhoneRef(id: entry.ruleID ?? entry.id, day: today), title: entry.title,
+                             alertDate: date.flatMap { $0 > now ? $0 : nil })
         }
     }
 
