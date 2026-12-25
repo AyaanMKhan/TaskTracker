@@ -65,6 +65,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #endif
     }
 
+    func applicationDidBecomeActive(_ notification: Notification) { model.checkPhone() }
+
     /// Clicking the Dock icon, or opening the app again while it runs.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
         if !hasVisibleWindows { model.openMainWindow() }

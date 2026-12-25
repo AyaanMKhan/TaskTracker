@@ -84,6 +84,9 @@ struct MenuBarView: View {
         .foregroundStyle(Color.primaryText)
         .background(Color.canvas)
         .frame(width: 300)
-        .onAppear { isFocused = true }
+        .onAppear {
+            isFocused = true
+            model.checkPhone()
+        }
     }
 }

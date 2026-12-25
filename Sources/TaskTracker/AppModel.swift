@@ -257,6 +257,13 @@ final class AppModel {
         }
     }
 
+    /// Called when the user turns to the app, so ticks from the phone show up sooner.
+    func checkPhone() {
+        guard !isSample, board.settings.phoneAlerts else { return }
+        phoneAlerts.askForUpdates()
+        syncAlerts()
+    }
+
     /// Waits briefly so a burst of ticks becomes one update.
     func syncAlerts() {
         // Unsaved changes would be lost while the phone's record of them was cleared.

@@ -91,6 +91,12 @@ final class PhoneAlerts {
 
     // MARK: Syncing
 
+    /// Asks iCloud for anything new. Whatever arrives comes back through `onChange`.
+    func askForUpdates() {
+        guard EKEventStore.authorizationStatus(for: .reminder) == .fullAccess else { return }
+        store.refreshSourcesIfNecessary()
+    }
+
     private struct Wanted {
         var title: String
         var note: String
