@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T23:24:39Z",
+  "title": "Design System: Task Tracker",
+  "extensions": {
+    "colorMeta": {
+      "board": {
+        "role": "primary",
+        "displayName": "Board",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "chalk": {
+        "role": "primary",
+        "displayName": "Chalk",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "fill": {
+        "role": "primary",
+        "displayName": "Fill",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "fill-dark": {
+        "role": "primary",
+        "displayName": "Fill (dark appearance)",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "on-fill": {
+        "role": "primary",
+        "displayName": "On Fill",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "on-fill-dark": {
+        "role": "primary",
+        "displayName": "On Fill (dark appearance)",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "Control",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "control-dark": {
+        "role": "neutral",
+        "displayName": "Control (dark appearance)",
+        "canonical": "#8C8C8C",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Canvas (dark appearance)",
+        "canonical": "#1C1C1C",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "side": {
+        "role": "neutral",
+        "displayName": "Side",
+        "canonical": "#F2F2F2",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "side-dark": {
+        "role": "neutral",
+        "displayName": "Side (dark appearance)",
+        "canonical": "#262626",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field",
+        "canonical": "#F2F2F2",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "field-dark": {
+        "role": "neutral",
+        "displayName": "Field (dark appearance)",
+        "canonical": "#2B2B2B",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "text-dark": {
+        "role": "neutral",
+        "displayName": "Text (dark appearance)",
+        "canonical": "#F5F5F5",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Text",
+        "canonical": "#616161",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "text-secondary-dark": {
+        "role": "neutral",
+        "displayName": "Secondary Text (dark appearance)",
+        "canonical": "#A6A6A6",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#D6D6D6",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Line (dark appearance)",
+        "canonical": "#454545",
+        "tonalRamp": [
+          "oklch(15% 0.0 0)",
+          "oklch(27% 0.0 0)",
+          "oklch(38% 0.0 0)",
+          "oklch(50% 0.0 0)",
+          "oklch(61% 0.0 0)",
+          "oklch(73% 0 0)",
+          "oklch(84% 0.0 0)",
+          "oklch(95% 0.0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "The streak only."
+      },
+      "day-title": {
+        "displayName": "Day title",
+        "purpose": "The day being viewed."
+      },
+      "streak-title": {
+        "displayName": "Streak title",
+        "purpose": "Beside the numeral."
+      },
+      "side-heading": {
+        "displayName": "Side heading",
+        "purpose": "Upcoming column headings."
+      },
+      "task": {
+        "displayName": "Task",
+        "purpose": "Task names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Dates and sentences."
+      },
+      "detail": {
+        "displayName": "Detail",
+        "purpose": "Notes, times and side text."
+      },
+      "graph-label": {
+        "displayName": "Graph label",
+        "purpose": "Months, weekdays and legend."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating-message",
+        "value": "0 5px 12px rgba(0,0,0,0.25)",
+        "purpose": "The undo message only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "tick",
+        "value": "spring 0.3s, bounce 0.5",
+        "purpose": "A tick appearing."
+      },
+      {
+        "name": "reorder",
+        "value": "snappy 0.3s after 0.12s",
+        "purpose": "Finished tasks sinking below open ones."
+      },
+      {
+        "name": "numeral-roll",
+        "value": "snappy 0.45s",
+        "purpose": "The streak changing."
+      },
+      {
+        "name": "perfect-day-flash",
+        "value": "in 0.12s, hold 0.9s, out 0.4s",
+        "purpose": "Finishing the whole day."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "minimum-window",
+        "value": "940px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Main button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action in a form or panel.",
+      "html": "<button class=\"ds-btn\">Add task</button>",
+      "css": ".ds-btn{font-family:system-ui,sans-serif;font-size:13px;font-weight:600;color:#fff;background:#000;border:0;border-radius:6px;height:28px;padding:0 14px}.ds-btn:active{opacity:.7}.ds-btn:disabled{opacity:.4}.ds-btn:focus-visible{outline:2px solid #000;outline-offset:2px}"
+    },
+    {
+      "name": "Tick box",
+      "kind": "custom",
+      "refersTo": "tick-box",
+      "description": "An unfinished task.",
+      "html": "<button class=\"ds-tick\" aria-label=\"Complete task\"></button>",
+      "css": ".ds-tick{width:22px;height:22px;padding:0;border:1.5px solid rgba(97,97,97,.8);border-radius:22%;background:transparent}.ds-tick:focus-visible{outline:2px solid #000;outline-offset:2px}"
+    },
+    {
+      "name": "Tick box, done",
+      "kind": "custom",
+      "refersTo": "tick-box-done",
+      "description": "A finished task.",
+      "html": "<button class=\"ds-tick-done\" aria-label=\"Done\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\"><path d=\"M2 6.5 4.8 9.2 10 3\"/></svg></button>",
+      "css": ".ds-tick-done{display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;border-radius:22%;background:#000}.ds-tick-done:focus-visible{outline:2px solid #000;outline-offset:2px}"
+    },
+    {
+      "name": "Add box",
+      "kind": "input",
+      "refersTo": "composer",
+      "description": "Always ready at the top of today's list.",
+      "html": "<input class=\"ds-add\" placeholder=\"Add a task\" aria-label=\"Task name\">",
+      "css": ".ds-add{font-family:system-ui,sans-serif;font-size:15px;color:#000;background:#F2F2F2;border:1.5px solid transparent;border-radius:10px;height:44px;padding:0 12px;width:320px;box-sizing:border-box}.ds-add::placeholder{color:#616161}.ds-add:focus{outline:0;border-color:#000}"
+    },
+    {
+      "name": "Task row",
+      "kind": "custom",
+      "refersTo": "task-row",
+      "description": "A task with its time.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-row-box\"></span><span class=\"ds-row-name\">Gym</span><span class=\"ds-row-time\">6:00 PM</span></div>",
+      "css": ".ds-row{font-family:system-ui,sans-serif;display:flex;align-items:center;gap:12px;padding:9px 28px;width:360px;box-sizing:border-box;background:#fff;color:#000}.ds-row:hover{background:#F2F2F2}.ds-row-box{width:22px;height:22px;box-sizing:border-box;border:1.5px solid rgba(97,97,97,.8);border-radius:22%}.ds-row-name{font-size:15px;font-weight:500;flex:1}.ds-row-time{font-size:13px;color:#616161}"
+    },
+    {
+      "name": "Weekday toggle",
+      "kind": "chip",
+      "refersTo": "weekday-toggle-on",
+      "description": "Chooses the days a task repeats on.",
+      "html": "<div class=\"ds-days\"><button class=\"ds-day ds-day-on\" aria-pressed=\"true\">Mon</button><button class=\"ds-day\" aria-pressed=\"false\">Tue</button></div>",
+      "css": ".ds-days{display:flex;gap:4px}.ds-day{font-family:system-ui,sans-serif;font-size:12px;font-weight:600;width:38px;height:28px;padding:0;border:0;border-radius:6px;background:#F2F2F2;color:#000}.ds-day-on{background:#000;color:#fff}.ds-day:focus-visible{outline:2px solid #000;outline-offset:2px}"
+    },
+    {
+      "name": "Graph squares",
+      "kind": "custom",
+      "description": "The five shades, then a perfect day.",
+      "html": "<div class=\"ds-graph\"><i style=\"background:rgba(255,255,255,0.13)\"></i><i style=\"background:rgba(255,255,255,0.34)\"></i><i style=\"background:rgba(255,255,255,0.54)\"></i><i style=\"background:rgba(255,255,255,0.76)\"></i><i style=\"background:rgba(255,255,255,1)\"></i><i class=\"ds-perfect\"></i></div>",
+      "css": ".ds-graph{display:inline-flex;gap:3px;padding:14px;background:#000}.ds-graph i{width:12px;height:12px;border-radius:22%}.ds-perfect{background:radial-gradient(circle,#000 1.7px,#fff 2.1px)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Scoreboard",
+    "overview": "The streak is the score, the year is the record, and today is the game in play. A black band runs edge to edge across the top of the window and holds all three. Everything below it is a calm, standard Mac list.\n\nThe boldness is spent in one place. The streak numeral is enormous and nothing else competes with it. Lists, menus, forms and settings use native controls and the system font, so the tool is familiar on first use.",
+    "keyCharacteristics": [
+      "Black and white only, with black used as a whole region",
+      "One oversized numeral",
+      "Tick boxes and graph squares share a shape",
+      "Flat surfaces separated by tone",
+      "Light and dark follow the Mac"
+    ],
+    "rules": [
+      {
+        "name": "The No Hue Rule",
+        "body": "Every colour is black, white or a neutral grey, with no warm or cool tint.",
+        "section": "colors"
+      },
+      {
+        "name": "The Constant Board Rule",
+        "body": "The band stays black in light and dark. Only what sits below it changes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Miss Rule",
+        "body": "A missed task is a dash in a faint box. It is never red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Full Block Rule",
+        "body": "The numeral always fills a block 212px wide. The font's width axis changes with the number of digits, and very long streaks shrink to fit.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Loud Thing Rule",
+        "body": "Anybody appears nowhere except the streak numeral.",
+        "section": "typography"
+      },
+      {
+        "name": "The Same Square Rule",
+        "body": "A tick box and a graph square share one shape, with a corner radius of 22% of its size. Ticking a task visibly belongs to the year above it.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep the band black (#000000) with white (#FFFFFF) markings in both appearances.",
+      "Do use native Mac controls for menus, dates, toggles and settings.",
+      "Do keep finished tasks visible for the day.",
+      "Do remove the flash and the rolling number when Reduce Motion is on."
+    ],
+    "donts": [
+      "Don't add any hue, including red for missed tasks or problems.",
+      "Don't tint the greys warm or cool.",
+      "Don't set anything but the streak in Anybody.",
+      "Don't add shadows to panels, rows or buttons.",
+      "Don't add motion that isn't a response to something the user did."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "5368131f27970b1e79af558e1fce36287195cba88f623e5bec22a78562364928"
+  }
+}

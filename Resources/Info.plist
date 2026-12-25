@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key><string>Task Tracker</string>
+	<key>CFBundleDisplayName</key><string>Task Tracker</string>
+	<key>CFBundleIdentifier</key><string>local.tasktracker</string>
+	<key>CFBundleExecutable</key><string>TaskTracker</string>
+	<key>CFBundleIconFile</key><string>BoardIcon</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>1.0</string>
+	<key>CFBundleVersion</key><string>2</string>
+	<key>LSMinimumSystemVersion</key><string>15.0</string>
+	<key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+	<key>NSHighResolutionCapable</key><true/>
+	<key>ATSApplicationFontsPath</key><string>.</string>
+	<key>NSRemindersFullAccessUsageDescription</key><string>Task Tracker adds alerts to its own Reminders list so your iPhone can remind you about unfinished tasks.</string>
+</dict>
+</plist>
