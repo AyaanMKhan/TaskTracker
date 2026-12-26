@@ -97,6 +97,7 @@ final class AppModel {
         let day = Day(Date())
         guard day != today else { return }
         today = day
+        if selectedDay == day { selectedDay = nil } // a day planned ahead has arrived
         change { $0.advance(to: day) }
         recount()
         syncAlerts()
@@ -170,6 +171,11 @@ final class AppModel {
         removing(entry.title) { $0.delete(entry: id, today: today) }
     }
 
+    func skip(rule id: UUID, on day: Day) {
+        guard let rule = board.rule(id) else { return }
+        removing(rule.title) { $0.skip(rule: id, on: day, today: today) }
+    }
+
     func stopRepeating(_ id: UUID) {
         guard let rule = board.rule(id) else { return }
         removing(rule.title) { $0.stopRepeating(id, today: today) }
@@ -196,13 +202,11 @@ final class AppModel {
 
     func select(_ day: Day?) { selectedDay = day == today ? nil : day }
 
-    func step(_ days: Int) {
-        let target = shownDay + days
-        if target <= today { select(target) }
-    }
+    func step(_ days: Int) { select(shownDay + days) }
 
     func focusComposer() {
-        select(nil)
+        // Tasks can't be added to the past, but a future day can be planned in place.
+        if shownDay < today { select(nil) }
         composerFocusRequests += 1
     }
 

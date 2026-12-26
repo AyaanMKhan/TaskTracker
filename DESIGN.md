@@ -197,7 +197,7 @@ Corners grow with the size of the object: 6px on controls and tooltips, 10px on 
 22px in the list, 18px in the menu bar. Empty is a 1.5px secondary-text outline. Done is a solid fill with a heavy tick that springs in. Missed is a fainter outline with a dash. Locked days can't be ticked and appear dimmed.
 
 ### Add box
-A field-coloured box that gains a 1.5px text-coloured outline when focused. The note, day, time and repeat options appear only once a name is typed.
+A field-coloured box that gains a 1.5px text-coloured outline when focused. The note, day, time and repeat options appear only once a name is typed. It appears on today and future days, and adds to the day being viewed.
 
 ### Task row
 Tick box, name and optional note on the left. Days late, repeat symbol, time and the edit button on the right. Hovering tints the whole row. Finished tasks are struck through and sink below open ones, but stay visible.

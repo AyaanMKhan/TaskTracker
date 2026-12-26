@@ -115,6 +115,18 @@ func streak(_ pattern: String, todayIncluded: Bool = false) -> Streak {
         #expect(b.entries.count == 1)
     }
 
+    @Test func futureDayCanBePlannedAndSkipped() {
+        var b = board(on: mon, TaskDraft(title: "Run", day: mon, weekdays: every), TaskDraft(title: "Dentist", day: mon + 2, minutes: 540))
+        #expect(b.preview(on: mon + 2).map(\.title) == ["Dentist", "Run"])
+        b.skip(rule: b.rules[0].id, on: mon + 2, today: mon)
+        #expect(b.preview(on: mon + 2).map(\.title) == ["Dentist"])
+        b.advance(to: mon + 3)
+        #expect(b.entries(on: mon + 2).map(\.title) == ["Dentist"])
+        #expect(b.entries.filter { $0.title == "Run" }.map(\.day) == [mon, mon + 1, mon + 3])
+        b.skip(rule: b.rules[0].id, on: mon + 1, today: mon + 3) // the past stays as it was
+        #expect(b.entries(on: mon + 1).count == 1)
+    }
+
     @Test func switchingBetweenOneOffAndRepeating() {
         var b = board(on: mon, TaskDraft(title: "Read", day: mon))
         let id = b.entries[0].id

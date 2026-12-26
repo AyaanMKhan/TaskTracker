@@ -215,6 +215,13 @@ public struct Board: Codable, Equatable, Sendable {
         entries.remove(at: i)
     }
 
+    /// Skips a repeating task on one day, today or later, whether or not that day is laid out yet.
+    public mutating func skip(rule id: UUID, on day: Day, today: Day) {
+        guard day >= today, let r = rules.firstIndex(where: { $0.id == id }) else { return }
+        rules[r].skippedDays.insert(day)
+        entries.removeAll { $0.ruleID == id && $0.day == day }
+    }
+
     /// Stops a repeating task. Past days are kept, and today's goes too unless it's done.
     public mutating func stopRepeating(_ id: UUID, today: Day) {
         rules.removeAll { $0.id == id }

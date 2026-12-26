@@ -16,7 +16,7 @@ One person, tracking their own daily tasks on a Mac, with alerts reaching their 
 Enter the day's tasks, finish them, and see consistency build over a year. Replaces Google Tasks, which felt bland, hid progress, had weak reminders and made dates clunky.
 
 ## Capabilities and Constraints
-- Tasks: title, optional time, optional note. One-off, or repeating daily, on weekdays or on chosen days. Future dates allowed.
+- Tasks: title, optional time, optional note. One-off, or repeating daily, on weekdays or on chosen days. Future dates allowed, and any future day can be opened to see and plan it.
 - Days end at midnight. Unfinished tasks are missed. Missed one-offs can be moved to today by choice.
 - A streak day means everything due was finished. Days with nothing due are neutral.
 - Every 7 perfect days earns a freeze, 2 held at most, spent automatically on a missed day.

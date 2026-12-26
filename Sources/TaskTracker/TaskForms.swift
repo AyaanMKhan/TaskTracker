@@ -1,7 +1,7 @@
 import SwiftUI
 import TaskCore
 
-/// Always ready at the top of today's list. Options appear once there's something to add.
+/// Always ready at the top of the list for today or a future day, and adds to that day. Options appear once there's something to add.
 struct Composer: View {
     @Environment(AppModel.self) private var model
     @State private var draft = TaskDraft(day: Day(Date()))
@@ -35,15 +35,20 @@ struct Composer: View {
         .padding(.vertical, 8)
         .background(Color.field, in: .rect(cornerRadius: 10))
         .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(isFocused ? Color.primaryText : .clear, lineWidth: 1.5) }
-        .onAppear { isFocused = true }
+        .onAppear {
+            draft.day = model.shownDay
+            isFocused = true
+        }
         .onChange(of: model.composerFocusRequests) { isFocused = true }
-        .onChange(of: model.today) { old, new in if draft.day == old { draft.day = new } }
+        // Follows the day being looked at, unless another day was chosen.
+        .onChange(of: model.shownDay) { old, new in if draft.day == old { draft.day = max(new, model.today) } }
+        .onChange(of: model.today) { _, new in draft.day = max(draft.day, new) }
     }
 
     private func add() {
         guard !draft.cleanTitle.isEmpty else { return }
         model.add(draft)
-        draft = TaskDraft(day: model.today)
+        draft = TaskDraft(day: model.shownDay)
         isFocused = true
     }
 }
@@ -142,6 +147,8 @@ private struct RepeatPicker: View {
 struct TaskEditor: View {
     @Environment(AppModel.self) private var model
     let target: EditTarget
+    /// The day it was opened from, which a repeating task can skip.
+    var day: Day?
     @Binding var isPresented: Bool
     @State private var draft: TaskDraft?
 
@@ -168,8 +175,8 @@ struct TaskEditor: View {
                 }
                 HStack {
                     if let ruleID {
-                        if case .entry(let id) = target {
-                            Button("Skip today") { close { model.delete(id) } }
+                        if let day {
+                            Button(day == model.today ? "Skip today" : "Skip this day") { close { model.skip(rule: ruleID, on: day) } }
                         }
                         Button("Stop repeating") { close { model.stopRepeating(ruleID) } }
                     } else if case .entry(let id) = target {

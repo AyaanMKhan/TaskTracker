@@ -1,14 +1,15 @@
 import SwiftUI
 import TaskCore
 
-/// The list for today, or for a past day picked on the graph.
+/// The list for the day being looked at: today, a past day, or a future day being planned.
 struct DayColumn: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var isPickingDay = false
 
     var body: some View {
         let day = model.shownDay
-        let entries = model.board.entries(on: day)
+        let entries = model.board.preview(on: day)
         let isToday = day == model.today
 
         VStack(alignment: .leading, spacing: 0) {
@@ -16,14 +17,14 @@ struct DayColumn: View {
                 .padding(.horizontal, 28)
                 .padding(.top, 22)
                 .padding(.bottom, 14)
-            if isToday {
+            if day >= model.today {
                 Composer().padding(.horizontal, 28).padding(.bottom, 10)
             }
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     if isToday { MissedTasks() }
                     if entries.isEmpty {
-                        Text(isToday ? "Nothing due today. Type a task above and press Return." : "Nothing was due this day.")
+                        Text(emptyMessage(day))
                             .font(.system(size: 14))
                             .foregroundStyle(Color.secondaryText)
                             .padding(.horizontal, 28)
@@ -35,28 +36,60 @@ struct DayColumn: View {
                 .padding(.bottom, 24)
                 .animation(reduceMotion ? nil : .snappy(duration: 0.3).delay(0.12), value: entries)
             }
+            // A new day is a new list, so rows don't slide between days.
+            .id(day)
         }
+    }
+
+    private func emptyMessage(_ day: Day) -> String {
+        if day < model.today { return "Nothing was due this day." }
+        return "Nothing \(day == model.today ? "due today" : "planned yet"). Type a task above and press Return."
     }
 
     private func header(_ day: Day, _ entries: [Entry]) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Text(Words.relative(day, today: model.today)).font(.system(size: 24, weight: .bold))
-            Text(day >= model.today - 6 ? Words.long(day) : "")
+            Text(Words.relative(day, today: model.today)).font(.system(size: 24, weight: .bold)).fixedSize()
+            // Other days already have the date as their title.
+            if (-1...6).contains(day - model.today) {
+                ViewThatFits(in: .horizontal) {
+                    Text(Words.long(day))
+                    Text(Words.short(day))
+                }
+                .lineLimit(1)
                 .font(.system(size: 14))
                 .foregroundStyle(Color.secondaryText)
-            Spacer()
+            }
+            Spacer(minLength: 0)
             if !entries.isEmpty {
-                Text("\(entries.filter(\.isDone).count) of \(entries.count) done")
+                Text(day > model.today ? "\(entries.count) planned" : "\(entries.filter(\.isDone).count) of \(entries.count) done")
                     .font(.system(size: 14, weight: .medium))
                     .monospacedDigit()
+                    .fixedSize()
             }
             HStack(spacing: 2) {
+                // Comes first so the arrows stay put while stepping through days.
+                if day != model.today { Button("Show today") { model.select(nil) }.padding(.trailing, 6) }
                 Button("Previous day", systemImage: "chevron.left") { model.step(-1) }
+                Button("Go to date", systemImage: "calendar") { isPickingDay = true }
+                    .help("Go to a date")
+                    .popover(isPresented: $isPickingDay, arrowEdge: .bottom) {
+                        DatePicker("Day", selection: pickedDay, displayedComponents: .date)
+                            .datePickerStyle(.graphical)
+                            .tint(Color.control)
+                            .labelsHidden()
+                            .padding()
+                    }
                 Button("Next day", systemImage: "chevron.right") { model.step(1) }
-                    .disabled(day == model.today)
-                if day != model.today { Button("Show today") { model.select(nil) }.padding(.leading, 6) }
             }
             .labelStyle(.automaticIcon)
+            .fixedSize()
+        }
+    }
+
+    private var pickedDay: Binding<Date> {
+        Binding { model.shownDay.date(minutes: 720) } set: {
+            model.select(Day($0))
+            isPickingDay = false
         }
     }
 }
@@ -113,6 +146,8 @@ struct TaskRow: View {
     var body: some View {
         let canToggle = Board.canToggle(entry.day, today: model.today)
         let canEdit = entry.day >= model.today
+        // A repeating task on a day not laid out yet has no entry of its own, only its rule.
+        let isPreview = model.board.entry(entry.id) == nil
         HStack(alignment: .top, spacing: 12) {
             Button { model.setDone(entry.id, !entry.isDone) } label: {
                 TickBox(isDone: entry.isDone, isMissed: entry.day < model.today && !entry.isDone)
@@ -120,7 +155,7 @@ struct TaskRow: View {
             }
             .buttonStyle(.plain)
             .disabled(!canToggle)
-            .help(canToggle ? "" : "Only today and yesterday can be changed.")
+            .help(canToggle ? "" : entry.day > model.today ? "You can tick this off on its day." : "Only today and yesterday can be changed.")
             .accessibilityLabel(entry.title)
             .accessibilityValue(entry.isDone ? "Done" : "Not done")
 
@@ -150,7 +185,7 @@ struct TaskRow: View {
                         .buttonStyle(.borderless)
                         .opacity(isHovered || isEditing ? 1 : 0.35)
                         .popover(isPresented: $isEditing, arrowEdge: .trailing) {
-                            TaskEditor(target: .entry(entry.id), isPresented: $isEditing)
+                            TaskEditor(target: isPreview ? .rule(entry.id) : .entry(entry.id), day: entry.day, isPresented: $isEditing)
                         }
                 }
             }
@@ -168,7 +203,7 @@ struct TaskRow: View {
             if canEdit {
                 Button("Edit") { isEditing = true }
                 if let ruleID = entry.ruleID, model.board.rule(ruleID) != nil {
-                    Button("Skip Today") { model.delete(entry.id) }
+                    Button(entry.day == model.today ? "Skip Today" : "Skip This Day") { model.skip(rule: ruleID, on: entry.day) }
                     Button("Stop Repeating") { model.stopRepeating(ruleID) }
                 } else {
                     Button("Delete") { model.delete(entry.id) }
